@@ -1,65 +1,67 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-} from 'react-native';
-import Colors from '../../theme/colors';
-import Typography from '../../theme/typography';
-import { Radius, Spacing } from '../../theme';
+import {Alert} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+
+import Screen from '../../components/layout/Screen';
+import Header from '../../components/layout/Header';
+import AppButton from '../../components/common/AppButton';
+import DocumentPickerService from '../../services/DocumentPickerService';
+import {RootStackParamList} from '../../navigations/RootStack';
+
+type NavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'Home'
+>;
 
 export default function HomeScreen() {
+  const navigation = useNavigation<NavigationProp>();
+
+  const handleOpenDocument = async () => {
+    try {
+      const document = await DocumentPickerService.pickPdf();
+
+      if (!document) {
+        return;
+      }
+
+      navigation.navigate('Reader', {
+        uri: document.uri,
+        name: document.name,
+      });
+    } catch (error) {
+      console.error(error);
+
+      Alert.alert(
+        'Error',
+        'Unable to open document.',
+      );
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.heading}>Welcome to VisionVoice</Text>
+    <Screen>
+      <Header title="VisionVoice" />
 
-      <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>📄 Open Document</Text>
-      </TouchableOpacity>
+      <AppButton
+        title="📄 Open Document"
+        onPress={handleOpenDocument}
+      />
 
-      <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>📚 Recent Documents</Text>
-      </TouchableOpacity>
+      <AppButton
+        title="📚 Recent Documents"
+        onPress={() => {}}
+      />
 
-      <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>▶ Continue Reading</Text>
-      </TouchableOpacity>
+      <AppButton
+        title="▶ Continue Reading"
+        onPress={() => {}}
+      />
 
-      <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>⚙ Settings</Text>
-      </TouchableOpacity>
-    </View>
+      <AppButton
+        title="⚙ Settings"
+        onPress={() => {}}
+      />
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    // backgroundColor: '#F4F6F8',
-    backgroundColor: Colors.background,
-    
-    padding: 20,
-    justifyContent: 'center',
-  },
-  heading: {
-    // fontSize: 28,
-    fontSize: Typography.heading,
-    fontWeight: '700',
-    textAlign: 'center',
-    marginBottom: 40,
-    color: Colors.textPrimary,
-  },
-  button: {
-    backgroundColor: Colors.primary,
-    padding: 18,
-    borderRadius: Radius.md,
-    marginBottom: Spacing.md,
-  },
-  buttonText: {
-    color: Colors.white,
-    fontSize: Typography.body,
-    textAlign: 'center',
-    fontWeight: '600',
-  },
-});

@@ -5,6 +5,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RootStackParamList } from './RootStack';
 import SplashScreen from '../screens/Splash/SpalshScreen';
 import HomeScreen from '../screens/Home/HomeScreen';
+import ReaderScreen from '../screens/Reader/ReaderScreen';
+import Screen from '../components/layout/Screen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -18,6 +20,7 @@ export default function AppNavigator() {
         }}>
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="Reader" component={ReaderScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
