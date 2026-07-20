@@ -5,6 +5,9 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
+import Colors from '../../theme/colors';
+import Typography from '../../theme/typography';
+import { Radius, Spacing } from '../../theme';
 
 export default function HomeScreen() {
   return (
@@ -33,26 +36,29 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F6F8',
+    // backgroundColor: '#F4F6F8',
+    backgroundColor: Colors.background,
+    
     padding: 20,
     justifyContent: 'center',
   },
   heading: {
-    fontSize: 28,
+    // fontSize: 28,
+    fontSize: Typography.heading,
     fontWeight: '700',
     textAlign: 'center',
     marginBottom: 40,
-    color: '#222',
+    color: Colors.textPrimary,
   },
   button: {
-    backgroundColor: '#1565C0',
+    backgroundColor: Colors.primary,
     padding: 18,
-    borderRadius: 10,
-    marginBottom: 15,
+    borderRadius: Radius.md,
+    marginBottom: Spacing.md,
   },
   buttonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
+    color: Colors.white,
+    fontSize: Typography.body,
     textAlign: 'center',
     fontWeight: '600',
   },
