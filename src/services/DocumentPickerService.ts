@@ -26,30 +26,38 @@ class DocumentPickerService {
         files: [
           {
             uri: document.uri,
-            fileName: document.name ?? 'Unknown.pdf',
+            fileName: document.name ?? 'document.pdf',
           },
         ],
       });
 
-      console.log('keepLocalCopy Result:', localCopy);
+      console.log('Keep Local Copy:', localCopy);
 
-      const uri =
-        localCopy.status === 'success'
-          ? localCopy.localUri
-          : document.uri;
+      let finalUri = document.uri;
 
-      console.log('Final URI:', uri);
+      if (
+        localCopy.status === 'success' &&
+        localCopy.localUri &&
+        localCopy.localUri.length > 0
+      ) {
+        finalUri = localCopy.localUri;
+      }
+
+      console.log('Final URI:', finalUri);
 
       return {
         name: document.name ?? 'Unknown.pdf',
-        uri,
+        uri: finalUri,
         type: document.type ?? null,
         size: document.size ?? null,
       };
     } catch (error: any) {
       console.error('Document Picker Error:', error);
 
-      if (error?.code === 'OPERATION_CANCELED') {
+      if (
+        error?.code === 'OPERATION_CANCELED' ||
+        error?.code === 'DOCUMENT_PICKER_CANCELED'
+      ) {
         return null;
       }
 

@@ -5,4 +5,6 @@ export type RootStackParamList = {
     uri: string;
     name: string;
   };
+    ReadingSettings: undefined;
+
 };
